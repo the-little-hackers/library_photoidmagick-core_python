@@ -825,7 +825,7 @@ pydantic = ">=2.10.4,<3.0.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_photoidmagick-common_python.git"
 reference = "HEAD"
-resolved_reference = "c052c51752dce8fcaec2d83d2fa9ae74a7df9b64"
+resolved_reference = "cbae67eead438d3a14f42200d4da1517c1e16650"
 
 [[package]]
 name = "pillow"
@@ -1704,7 +1704,7 @@ python-dateutil = ">=2.9.0,<3.0.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_thelittlehackers-core_python.git"
 reference = "HEAD"
-resolved_reference = "3cfd1600660a49ff19ab24bc68d5cef114e4741b"
+resolved_reference = "0d1756ab497093512d842b6ff2330739fbca6a09"
 
 [[package]]
 name = "thelittlehackers-dotenv"
@@ -1724,7 +1724,7 @@ thelittlehackers-core = {git = "https://github.com/the-little-hackers/library_th
 type = "git"
 url = "https://github.com/the-little-hackers/library_dotenv_python.git"
 reference = "HEAD"
-resolved_reference = "9b531ab01074e0fb6ae55e2a82d99ec6821a2026"
+resolved_reference = "9c90dfcb50f5f53084b48b59ca3c500fe9ca6edd"
 
 [[package]]
 name = "thelittlehackers-image-utility"
@@ -1744,7 +1744,7 @@ pillow = ">=12.3.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_image-utility_python.git"
 reference = "HEAD"
-resolved_reference = "b3bca55ca71175d3d6c59e574a145bfba3a06c18"
+resolved_reference = "f4c67cfe9bd62842541ea91641a4f294f1bd0d02"
 
 [[package]]
 name = "thelittlehackers-photo-utility"
@@ -1764,7 +1764,7 @@ pillow = ">=12.3.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_photo-utility_python.git"
 reference = "HEAD"
-resolved_reference = "4e557def32a686218217e91375aeea878fe7d69a"
+resolved_reference = "78f0ee8b1a6881f684b52e8e99db16a2021b3259"
 
 [[package]]
 name = "tifffile"
