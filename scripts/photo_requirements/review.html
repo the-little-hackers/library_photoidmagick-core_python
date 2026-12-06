@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review rejected photos</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --muted: #888; --over: #c62828; }
+  @media (prefers-color-scheme: dark) { :root { --over: #ff7b72; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, sans-serif; }
+  main { display: flex; gap: 20px; padding: 16px; align-items: flex-start; }
+  #photo { position: relative; flex: none; width: min(calc(100vw - 412px), calc(100vh - 32px), 1024px); aspect-ratio: 1; background: #8882; }
+  #photo img, #photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #photo svg { pointer-events: none; fill: #00e5ff; }
+  #photo svg[hidden] { display: none; }
+  aside { flex: 1; min-width: 360px; max-width: 460px; }
+  @media (max-width: 719px) {
+    main { flex-direction: column; }
+    #photo { width: 100%; }
+    aside { width: 100%; min-width: 0; }
+  }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .muted { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-variant-numeric: tabular-nums; }
+  td, th { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  td.over { color: var(--over); font-weight: 600; }
+  fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 12px 0; }
+  button, select { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: #1976d2; border-color: #1976d2; color: #fff; }
+  .verdicts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .verdicts button { flex: 1; padding: 14px; font-weight: 600; }
+  #accept { border-color: #2e7d32; } #reject { border-color: var(--over); }
+  #problems button { flex: 0 0 auto; padding: 6px 10px; font-weight: 400; }
+  kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div id="photo"><img id="image" alt=""><svg id="landmarks" viewBox="0 0 1024 1024" hidden></svg></div>
+  <aside>
+    <p><label>Show <select id="filter"></select></label></p>
+    <p id="progress" class="muted" aria-live="polite"></p>
+    <h1 id="group">Loading…</h1>
+    <div id="name" class="muted"></div>
+    <p id="message"></p>
+    <table>
+      <thead><tr><th>Measure</th><th>Value</th><th>Current limit</th><th id="suggested" hidden>Suggested</th></tr></thead>
+      <tbody id="measures"></tbody>
+    </table>
+    <fieldset>
+      <legend>If you reject it, what is wrong? (optional)</legend>
+      <div class="verdicts" id="problems"></div>
+    </fieldset>
+    <div class="verdicts">
+      <button id="accept">Accept <kbd>A</kbd></button>
+      <button id="reject">Reject <kbd>R</kbd></button>
+    </div>
+    <p class="verdicts">
+      <button id="back">Back <kbd>←</kbd></button>
+      <button id="skip">Not sure <kbd>S</kbd></button>
+      <button id="toggle" aria-pressed="false">Landmarks <kbd>L</kbd></button>
+    </p>
+    <p id="previous" class="muted" aria-live="polite"></p>
+  </aside>
+</main>
+<script>
+const PROBLEMS = [
+  ['head', 'Head turned or tilted'], ['mouth', 'Mouth'], ['eyes', 'Eyes'],
+  ['occlusion', 'Glasses, hat, hidden face'], ['other', 'Other']
+];
+const element = id => document.getElementById(id);
+let data, current = null, history = [], selected = new Set(), busy = false;
+
+for (const [position, [key, label]] of PROBLEMS.entries()) {
+  const button = document.createElement('button');
+  button.dataset.problem = key;
+  button.innerHTML = `${label} <kbd>${position + 1}</kbd>`;
+  button.setAttribute('aria-pressed', 'false');
+  button.onclick = () => toggleProblem(key);
+  element('problems').append(button);
+}
+
+function toggleProblem(key) {
+  selected.has(key) ? selected.delete(key) : selected.add(key);
+  showProblems();
+}
+
+function showProblems() {
+  for (const button of element('problems').children)
+    button.setAttribute('aria-pressed', selected.has(button.dataset.problem));
+}
+
+const matches = ([, group]) => !element('filter').value || group === element('filter').value;
+
+function showProgress() {
+  const items = data.queue.filter(matches);
+  const done = items.filter(([index]) => data.verdicts[index]);
+  const count = verdict => done.filter(([index]) => data.verdicts[index].verdict === verdict).length;
+  element('progress').textContent =
+    `Round ${data.round}: reviewed ${done.length} of ${items.length} photos ` +
+    `(${count('accept')} accept, ${count('reject')} reject, ${count('skip')} not sure).`;
+}
+
+async function show(index) {
+  const response = await fetch(`/item/${index}`);
+  const item = await response.json();
+  current = index;
+  const verdict = data.verdicts[index];
+  selected = new Set(verdict ? verdict.problems : []);
+  showProblems();
+  element('suggested').hidden = data.round === 1;
+  element('image').src = `/image/${index}`;
+  element('group').textContent = item.group;
+  element('name').textContent = `${index}.jpg` + (verdict ? ` — your verdict: ${verdict.verdict}` : '');
+  element('message').textContent = item.message;
+  element('measures').replaceChildren(...item.measures.map(measure => {
+    const row = document.createElement('tr');
+    const cells = [measure.name, measure.value + (measure.over ? ' ✗' : ''), measure.limit];
+    if (measure.suggested) cells.push(measure.suggested + (measure.over_suggested ? ' ✗' : ''));
+    const over = [measure.over, measure.over, measure.over, measure.over_suggested];
+    for (const [position, text] of cells.entries()) {
+      const cell = row.insertCell();
+      cell.textContent = text;
+      cell.className = over[position] ? 'over' : '';
+    }
+    return row;
+  }));
+  element('landmarks').replaceChildren(...Object.values(item.landmarks || {}).flat().map(([x, y]) => {
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', x); circle.setAttribute('cy', y); circle.setAttribute('r', 3);
+    return circle;
+  }));
+  showProgress();
+}
+
+async function next() {
+  // Reload the queue: more photos may have been measured.
+  data = await (await fetch('/queue')).json();
+  const groups = [...new Set(data.queue.map(([, group]) => group))].sort();
+  const filter = element('filter'), value = filter.value;
+  const all = data.round === 1 ? 'all rejection reasons' : 'all samples (recommended)';
+  filter.replaceChildren(new Option(all, ''), ...groups.map(group => new Option(group, group)));
+  filter.value = value;
+  const item = data.queue.filter(matches).find(([index]) => !data.verdicts[index]);
+  if (item) return show(item[0]);
+  current = null;
+  element('group').textContent = 'No photo left to review';
+  element('image').removeAttribute('src');
+  showProgress();
+}
+
+async function decide(verdict) {
+  if (busy || current === null) return;
+  busy = true;
+  try {
+    const problems = verdict === 'reject' ? [...selected] : [];
+    const response = await fetch('/verdict', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({index: current, verdict, problems})
+    });
+    if (!response.ok) throw new Error(response.status);
+    history.push(current);
+    element('previous').textContent = `${current}.jpg saved: ${verdict}`;
+    await next();
+  } catch (error) {
+    element('previous').textContent = `Not saved (${error.message}). Is the review server still running?`;
+  } finally {
+    busy = false;
+  }
+}
+
+async function back() {
+  if (!busy && history.length) await show(history.pop());
+}
+
+function toggleLandmarks() {
+  const hidden = element('landmarks').toggleAttribute('hidden');
+  element('toggle').setAttribute('aria-pressed', !hidden);
+}
+
+element('accept').onclick = () => decide('accept');
+element('reject').onclick = () => decide('reject');
+element('skip').onclick = () => decide('skip');
+element('back').onclick = back;
+element('toggle').onclick = toggleLandmarks;
+element('filter').onchange = () => { element('filter').blur(); next(); };
+
+document.addEventListener('keydown', event => {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+  const key = event.key.toLowerCase();
+  if (key === 'a') decide('accept');
+  else if (key === 'r') decide('reject');
+  else if (key === 's') decide('skip');
+  else if (key === 'l') toggleLandmarks();
+  else if (event.key === 'ArrowLeft') back();
+  else if (PROBLEMS[event.key - 1]) toggleProblem(PROBLEMS[event.key - 1][0]);
+});
+
+next();
+</script>
+</body>
+</html>

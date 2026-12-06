@@ -1,0 +1,81 @@
+# MIT License
+#
+# Copyright (C) 2026 The Little Hackers.  All rights reserved.
+#
+# Permission is hereby granted, free of charge, to any person obtaining
+# a copy of this software and associated documentation files (the
+# "Software"), to deal in the Software without restriction, including
+# without limitation the rights to use, copy, modify, merge, publish,
+# distribute, sublicense, and/or sell copies of the Software, and to
+# permit persons to whom the Software is furnished to do so, subject to
+# the following conditions:
+#
+# The above copyright notice and this permission notice shall be
+# included in all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+# IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+# CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+# TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+# SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+[project]
+name = "photoidmagick-core"
+version = "3.0.0"
+description = "Python library for automatically aligning and cropping photos to meet biometric passport photo size requirements"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [
+    { name = "Daniel CAUNE", email = "daniel.caune@thelittlehackers.com" },
+]
+keywords = ["cli", "biometric", "library", "passport", "photo"]
+#requires-python = ">=3.12,<4.0"
+requires-python = ">=3.12,<3.14"  # TODO: Can't use <4 because `rembg` (2.0.67) requires Python <3.14,>=3.10
+dependencies = [
+    "dlib (>=20.0.0,<21.0.0)",
+    "exifread (>=3.0.0,<4.0.0)",
+    "face-recognition (>=1.3.0,<2.0.0)",
+    "face-recognition-models (>=0.3.0,<0.4.0)",
+    "loguru (>=0.7.3,<0.8.0)",
+    "numpy (<=2.3)",
+    "onnxruntime (>=1.23.0,<2.0.0)",  # Used by rembg
+    "photoidmagick-common @ git+https://github.com/the-little-hackers/library_photoidmagick-common_python.git",
+    "pillow (>=12.1.1,<13.0.0)",
+    "rembg (>=2.0.67,<3.0.0)",
+    "setuptools (>=78.0.2,<79.0.0)",  # @patch: Required by `face-recognition-models` due to its use of `pkg_resources`.
+    "thelittlehackers-core @ git+https://github.com/the-little-hackers/library_thelittlehackers-core_python.git",
+    "thelittlehackers-dotenv @ git+https://github.com/the-little-hackers/library_dotenv_python.git",
+    "thelittlehackers-image-utility @ git+https://github.com/the-little-hackers/library_image-utility_python.git",
+    "thelittlehackers-photo-utility @ git+https://github.com/the-little-hackers/library_photo-utility_python.git",
+]
+dynamic = ["classifiers"]
+
+[project.urls]
+Repository = "https://github.com/the-little-hackers/library_photoidmagick-core_python"
+
+[project.scripts]
+photoidmagick = "thelittlehackers.cli.photoidmagick:main"
+
+[tool.poetry]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Topic :: Software Development :: Libraries",
+]
+include = [
+    "CHANGELOG.md",
+]
+packages = [{ include = "thelittlehackers", from = "src" }]
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.8.0"
+flake8 = "7.1.1"
+pytest = "^8.3.3"
+
+[build-system]
+requires = ["poetry-core>=2.2.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
