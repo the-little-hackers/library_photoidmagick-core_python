@@ -376,13 +376,14 @@ pyflakes = ">=3.2.0,<3.3.0"
 
 [[package]]
 name = "flatbuffers"
-version = "25.12.19"
+version = "26.12.11"
 description = "The FlatBuffers serialization format for Python"
 optional = false
 python-versions = "*"
 groups = ["main"]
 files = [
-    {file = "flatbuffers-25.12.19-py2.py3-none-any.whl", hash = "sha256:7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4"},
+    {file = "flatbuffers-26.12.11-py3-none-any.whl", hash = "sha256:d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3"},
+    {file = "flatbuffers-26.12.11.tar.gz", hash = "sha256:9b2ec241bf7e98b82efd06f422308af4a47e5dbe920997caa4debc7318d532ca"},
 ]
 
 [[package]]
@@ -825,7 +826,7 @@ pydantic = ">=2.10.4,<3.0.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_photoidmagick-common_python.git"
 reference = "HEAD"
-resolved_reference = "b0d8e65b78bb36312078d21d9fe0ec9fc7e94d79"
+resolved_reference = "f1441a683688fafab0a4625a86ea71ff554b42fb"
 
 [[package]]
 name = "pillow"
@@ -934,14 +935,14 @@ xmp = ["defusedxml"]
 
 [[package]]
 name = "platformdirs"
-version = "4.14.10"
+version = "4.15.1"
 description = "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`."
 optional = false
 python-versions = ">=3.11"
 groups = ["main", "dev"]
 files = [
-    {file = "platformdirs-4.14.10-py3-none-any.whl", hash = "sha256:07e98f10d92bf06a67da3ed7c0ddaf972b44d2325294e42e63bf7ac56eb98207"},
-    {file = "platformdirs-4.14.10.tar.gz", hash = "sha256:4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"},
+    {file = "platformdirs-4.15.1-py3-none-any.whl", hash = "sha256:0240841bd188c9faa801d410c660650f3996f9e88c630ac94a3e7d9649f0b630"},
+    {file = "platformdirs-4.15.1.tar.gz", hash = "sha256:37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"},
 ]
 
 [[package]]
@@ -1704,7 +1705,7 @@ python-dateutil = ">=2.9.0,<3.0.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_thelittlehackers-core_python.git"
 reference = "HEAD"
-resolved_reference = "cc07cb2f702c505e682088454993bfbe2f80f25a"
+resolved_reference = "a2fb50c9dd4ca044cae5e7071fa60b675487e388"
 
 [[package]]
 name = "thelittlehackers-dotenv"
@@ -1724,7 +1725,7 @@ thelittlehackers-core = {git = "https://github.com/the-little-hackers/library_th
 type = "git"
 url = "https://github.com/the-little-hackers/library_dotenv_python.git"
 reference = "HEAD"
-resolved_reference = "8146d9c61a7b002474a65fe6b2e8ca4484511982"
+resolved_reference = "871bcb348926b168cb562f1e08a84d2c9ee96265"
 
 [[package]]
 name = "thelittlehackers-image-utility"
@@ -1744,7 +1745,7 @@ pillow = ">=12.3.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_image-utility_python.git"
 reference = "HEAD"
-resolved_reference = "6e3134148450be5db8cb550d3c0e2d8fbe614744"
+resolved_reference = "9e306d0caaeb87e987c15917e6c3fcf531053316"
 
 [[package]]
 name = "thelittlehackers-photo-utility"
@@ -1764,18 +1765,18 @@ pillow = ">=12.3.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_photo-utility_python.git"
 reference = "HEAD"
-resolved_reference = "ca6fae42ed359d662818585249c2065c0f09c40a"
+resolved_reference = "1d06f6f9e0c3c32c483f3904f2be01170e704822"
 
 [[package]]
 name = "tifffile"
-version = "2026.11.26"
+version = "2026.12.12"
 description = "Read and write TIFF files"
 optional = false
 python-versions = ">=3.12"
 groups = ["main"]
 files = [
-    {file = "tifffile-2026.11.26-py3-none-any.whl", hash = "sha256:5a8abf8e792a94f43e5c318931fbc2fd61fb9469ca095cdc94a396f45d51cca5"},
-    {file = "tifffile-2026.11.26.tar.gz", hash = "sha256:1ae33db235b269809a1e18e123fbaf19aca8adfbc624b92ab10e83d15b0f12a0"},
+    {file = "tifffile-2026.12.12-py3-none-any.whl", hash = "sha256:3330e1fcafb4ac7f00f0519195fde10943bd2f35615b6ef3985a79e6ddbb5fb2"},
+    {file = "tifffile-2026.12.12.tar.gz", hash = "sha256:6a1aa48dafab2a1308d81a7ae87b4a8ba5a72fea38aa49dfdc7c92a3a6e7c85d"},
 ]
 
 [package.dependencies]
@@ -1839,18 +1840,18 @@ typing-extensions = ">=4.15.0"
 
 [[package]]
 name = "urllib3"
-version = "2.8.0"
+version = "2.8.1"
 description = "HTTP library with thread-safe connection pooling, file post, and more."
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "urllib3-2.8.0-py3-none-any.whl", hash = "sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"},
-    {file = "urllib3-2.8.0.tar.gz", hash = "sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"},
+    {file = "urllib3-2.8.1-py3-none-any.whl", hash = "sha256:12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"},
+    {file = "urllib3-2.8.1.tar.gz", hash = "sha256:e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"},
 ]
 
 [package.extras]
-brotli = ["brotli (>=1.2.0) ; platform_python_implementation == \"CPython\"", "brotlicffi (>=1.2.0.0) ; platform_python_implementation != \"CPython\""]
+brotli = ["brotli (>=1.2.0) ; platform_python_implementation == \"CPython\"", "brotlicffi (>=1.2.1.0) ; platform_python_implementation != \"CPython\""]
 h2 = ["h2 (>=4,<5)"]
 socks = ["pysocks (>=1.5.6,!=1.5.7,<2.0)"]
 zstd = ["backports-zstd (>=1.0.0) ; python_version < \"3.14\""]
