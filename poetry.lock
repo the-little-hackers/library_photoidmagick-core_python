@@ -826,7 +826,7 @@ pydantic = ">=2.10.4,<3.0.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_photoidmagick-common_python.git"
 reference = "HEAD"
-resolved_reference = "f1441a683688fafab0a4625a86ea71ff554b42fb"
+resolved_reference = "27f17c3fbadd9ada01a7f8e1cd180608451187ce"
 
 [[package]]
 name = "pillow"
@@ -935,14 +935,14 @@ xmp = ["defusedxml"]
 
 [[package]]
 name = "platformdirs"
-version = "4.15.1"
+version = "4.16.0"
 description = "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`."
 optional = false
 python-versions = ">=3.11"
 groups = ["main", "dev"]
 files = [
-    {file = "platformdirs-4.15.1-py3-none-any.whl", hash = "sha256:0240841bd188c9faa801d410c660650f3996f9e88c630ac94a3e7d9649f0b630"},
-    {file = "platformdirs-4.15.1.tar.gz", hash = "sha256:37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"},
+    {file = "platformdirs-4.16.0-py3-none-any.whl", hash = "sha256:b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18"},
+    {file = "platformdirs-4.16.0.tar.gz", hash = "sha256:95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"},
 ]
 
 [[package]]
@@ -1705,7 +1705,7 @@ python-dateutil = ">=2.9.0,<3.0.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_thelittlehackers-core_python.git"
 reference = "HEAD"
-resolved_reference = "a2fb50c9dd4ca044cae5e7071fa60b675487e388"
+resolved_reference = "3ec3eef5709709ef23d0fb8597d66d870cb8b517"
 
 [[package]]
 name = "thelittlehackers-dotenv"
@@ -1725,7 +1725,7 @@ thelittlehackers-core = {git = "https://github.com/the-little-hackers/library_th
 type = "git"
 url = "https://github.com/the-little-hackers/library_dotenv_python.git"
 reference = "HEAD"
-resolved_reference = "871bcb348926b168cb562f1e08a84d2c9ee96265"
+resolved_reference = "ca0dc6eaf5afac506288e97a1fb2105b57695d07"
 
 [[package]]
 name = "thelittlehackers-image-utility"
@@ -1745,7 +1745,7 @@ pillow = ">=12.3.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_image-utility_python.git"
 reference = "HEAD"
-resolved_reference = "9e306d0caaeb87e987c15917e6c3fcf531053316"
+resolved_reference = "ed361eb5cc47260a4d52786cb029a7a87ea93a4d"
 
 [[package]]
 name = "thelittlehackers-photo-utility"
@@ -1765,7 +1765,7 @@ pillow = ">=12.3.0"
 type = "git"
 url = "https://github.com/the-little-hackers/library_photo-utility_python.git"
 reference = "HEAD"
-resolved_reference = "1d06f6f9e0c3c32c483f3904f2be01170e704822"
+resolved_reference = "37a0f8de758ece0c545aa0c7e5151404f98e30eb"
 
 [[package]]
 name = "tifffile"
@@ -1792,24 +1792,24 @@ zarr = ["fsspec", "kerchunk", "zarr (>=3.3.0)"]
 
 [[package]]
 name = "tqdm"
-version = "4.70.1"
+version = "4.70.2"
 description = "Fast, Extensible Progress Meter"
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "tqdm-4.70.1-py3-none-any.whl", hash = "sha256:c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"},
-    {file = "tqdm-4.70.1.tar.gz", hash = "sha256:cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"},
+    {file = "tqdm-4.70.2-py3-none-any.whl", hash = "sha256:5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e"},
+    {file = "tqdm-4.70.2.tar.gz", hash = "sha256:ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c"},
 ]
 
 [package.dependencies]
 colorama = {version = "*", markers = "platform_system == \"Windows\""}
 
 [package.extras]
-discord = ["envwrap", "requests"]
+discord = ["envwrap (>=1.1,<2.0)", "requests"]
 notebook = ["ipywidgets (>=6)"]
-slack = ["envwrap", "slack-sdk"]
-telegram = ["envwrap", "requests"]
+slack = ["envwrap (>=1.1,<2.0)", "slack-sdk"]
+telegram = ["envwrap (>=1.1,<2.0)", "requests"]
 
 [[package]]
 name = "typing-extensions"
